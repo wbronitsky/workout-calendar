@@ -53,6 +53,11 @@ Apply in this order:
 
 - Only **Music-Focused** or **Low Impact**
 
+## Recovery feedback (update as it changes)
+
+- Week of Aug 10–16, 2026: soreness ran higher than expected and 3-on blocks were hard to complete. Recovery is currently the limiter — when in doubt, place the rest day earlier rather than defending the cadence.
+- Treat repeated "still sore" reports as a signal to hold volume flat instead of adding density.
+
 ## Process
 
 - HTML only unless ICS requested
