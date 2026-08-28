@@ -58,7 +58,7 @@ Apply in this order:
 - Week of Aug 10–16, 2026: soreness ran higher than expected and 3-on blocks were hard to complete.
 - Aug 26, 2026: a migraine cost a day, and the reshuffle left too many rest days. **Don't hand back rest days to be safe** — when a day is missed, re-anchor the 3-on/1-off blocks from the next training day and keep filling on-days.
 - One-off misses (no time, one bad day) are not a signal to reduce volume; only repeated "still sore" reports are.
-- Illness (e.g. food poisoning Aug 26–27, 2026): rest fully, then re-enter with an easy/optional ride **before** any lift, and mark the first lift back "easy". Don't stack a Full or Lower session on the first day back.
+- Illness (food poisoning Aug 26–28, 2026): rest fully, then re-enter with an easy Low Impact ride **before** any lift, and mark the first lift back "easy" (Upper only — no Full or Lower on day one back). Re-anchor 3-on/1-off from the re-entry ride; don't hand back on-days as extra rest.
 
 ## Process
 
