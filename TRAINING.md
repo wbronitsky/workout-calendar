@@ -13,32 +13,24 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 
 ## Scheduling algorithm (current phase)
 
-Apply in this order:
+**Fixed gym schedule, effective Fri Sep 4, 2026** (started at the gym Mon/Wed/Fri; Jul 30–Sep 3 kept as previously scheduled, not rewritten):
 
-1. **3 strength sessions per normal Mon–Sun week** (highest priority after hard travel constraints)
-2. **Cadence: 3 days on / 1 day off** (train–train–train–rest repeating)
-3. **Never lift two calendar days in a row** — on-day between lifts must be a ride (or travel/rest if unavoidable)
-4. **Fill every on-day** with either strength(+Low Impact) or a Music ride — maximize cycling inside the cadence
-5. Bend cadence only for travel / festival / conference blocks; resume 3-on/1-off after
+- **Mon / Wed / Fri — Gym weight session.** These are the only lifting sessions of the week. Focus (Upper/Full/Lower/etc.) isn't decided yet — label generically "Gym weight session" until it is.
+- **Tue / Thu / Sat — Cycling session.** Intensity/type not decided yet — label generically "Cycling session" until it is.
+- **Sun — Rest day.**
+- **Optional warm-up cycling on Mon/Wed/Fri**, alongside the gym session — a step toward eventually combining cycling with lifting days. Label it "Optional warm up cycling"; not required.
+- Bend only for travel / festival / conference blocks (see table below); resume the normal weekday pattern on the next day after — no cadence to re-anchor since the pattern is weekday-based, not rolling.
 
-### Strength recipe (when the week can hold 3)
+### When a week is truncated (travel / festival / conference)
 
-- 1× Upper Body
-- 1× Full Body
-- 1× alternating biweekly: **Lower Body** ↔ **second Upper**
-- Lifting day ride: short **Low Impact**; other on-days: **Music-Focused**
+- Pre-festival: prefer fresh legs the day before travel
+- Conference hotel: no cycling; keep gym sessions if energy allows; no workout on travel-home day
+- These are exceptions layered on top of the fixed weekday pattern, not a cadence to rebuild afterward
 
-### When a week is truncated
+## End-state
 
-- Still take as many strength sessions as constraints allow
-- Pre-festival: **no Full or Lower**; Upper only; prefer fresh legs the day before travel
-- Conference hotel: **no cycling**; Upper only if possible; no workout on travel-home Friday
-- Prefer dropping Music rides before dropping a required lift
-
-## End-state (later — not required by 2026-09-30)
-
-- 6 training days/week: 3× strength+LI + 3× Music + 1 rest
-- OK if September only approaches this
+- The fixed weekly pattern above (3× gym + 3× cycling + 1 rest) **is** the end-state in terms of day count.
+- Still open: what each gym session focuses on, and what intensity/type each cycling session is. Update the labels above once those are decided.
 
 ## Known travel blocks
 
@@ -51,7 +43,7 @@ Apply in this order:
 
 ## Ride types
 
-- Only **Music-Focused** or **Low Impact**
+- Not decided yet — cycling sessions are labeled generically "Cycling session" (and "Optional warm up cycling" on gym days) until a specific type/intensity is chosen.
 
 ## Recovery feedback (update as it changes)
 
