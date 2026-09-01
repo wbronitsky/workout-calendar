@@ -242,6 +242,10 @@
     color: var(--muted);
   }
 
+  .jump-today {
+    display: none;
+  }
+
   .install strong { color: var(--ink); }
 
   .install a {
@@ -371,6 +375,30 @@
     .notes ul { font-size: 0.95rem; }
 
     .install { font-size: 0.9rem; }
+
+    .jump-today.visible {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      position: fixed;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 3;
+      padding: 0.65rem 1rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--strength);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 650;
+      font-family: inherit;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    .jump-today.visible:active {
+      filter: brightness(0.92);
+    }
   }
 </style>
 </head>
@@ -387,6 +415,8 @@
     <span><i class="swatch" style="background:var(--done-bg);border:1px solid var(--done)"></i> Completed (click to toggle)</span>
   </div>
 </header>
+
+<button type="button" id="jump-today" class="jump-today" aria-label="Jump to today">↓ Today</button>
 
 <section class="month">
   <h2>July 2026</h2>
@@ -806,6 +836,15 @@
       });
     });
   });
+
+  var todayEl = document.querySelector(".day.today");
+  var jumpBtn = document.getElementById("jump-today");
+  if (todayEl && jumpBtn) {
+    jumpBtn.classList.add("visible");
+    jumpBtn.addEventListener("click", function () {
+      todayEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 })();
 </script>
 </body>
