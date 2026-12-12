@@ -70,3 +70,4 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 - Local preview before deploy
 - Keep on-page notes short; **this file** is the detailed AI reference
 - Don’t rewrite past days unless asked
+- Page shows only the current plan (past months removed Dec 12, 2026 at his request; history is in git). Page auto-scrolls to today, or the next upcoming day.
