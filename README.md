@@ -13,7 +13,7 @@ Firefox on iPhone currently ignores custom home-screen icons and shows a letter 
 To get the barbell icon, add once from **Safari**:
 
 1. Open the live link in Safari
-2. Tap **Share** (square with ↑)
+2. Tap **Share** (square with ↑) — on newer iOS, tap **•••** first, then **Share**
 3. Tap **Add to Home Screen**
 4. Tap **Add**
 
