@@ -8,7 +8,14 @@ alwaysApply: false
 
 Before changing the schedule, read `workout-calendar/TRAINING.md`.
 
-## Algorithm (fixed weekday pattern, effective Fri Sep 4, 2026)
+## Algorithm (current, effective Mon Dec 14, 2026)
+
+- **Mon/Fri** — Trainer session ~3pm
+- **Wed** — Solo lift ~9:30am (moderate, 40–45 min)
+- **Tue/Thu** — Easy ride ~9:30am; **Sat** — ride; **Sun** — rest / backup ride
+- Target 5 of 6 per week; see TRAINING.md
+
+## Previous algorithm (fixed weekday pattern, Sep 4 – Sep 30, 2026)
 
 - **Mon/Wed/Fri** — Gym weight session (focus TBD) + optional warm up cycling
 - **Tue/Thu/Sat** — Cycling session (intensity TBD)

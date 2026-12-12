@@ -13,6 +13,17 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 
 ## Scheduling algorithm (current phase)
 
+**Consistency plan, effective Mon Dec 14, 2026 (filled through Mon Jan 25, 2027; trip starts Tue Jan 26):**
+
+- **Mon / Fri — Trainer session, ~3pm.** Strenuous (~90 min). Non-negotiable anchors.
+- **Wed — Solo lift, ~9:30am.** Moderate, 40–45 min — not trainer intensity.
+- **Tue / Thu — Easy ride, ~9:30am**, ~30 min. Recovery between lifting days; keep Thu light before Fri trainer.
+- **Sat — Ride, ~9:30am.** **Sun — Rest, or backup ride if Sat was missed.**
+- Weekly target: 5 of 6 sessions. Never miss twice in a row. On a bad day, scale intensity rather than skip (20 min ride still counts).
+- Workouts are tracked here only — not on his calendar.
+
+### Previous phase
+
 **Fixed gym schedule, effective Fri Sep 4, 2026** (started at the gym Mon/Wed/Fri; Jul 30–Sep 3 kept as previously scheduled, not rewritten):
 
 - **Mon / Wed / Fri — Gym weight session.** These are the only lifting sessions of the week. Focus (Upper/Full/Lower/etc.) isn't decided yet — label generically "Gym weight session" until it is.
@@ -40,6 +51,7 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 | Aug 20–24, 2026 | Travel + festival (~22) |
 | Sep 17–21, 2026 | Travel + festival (18–20) |
 | Sep 21–25, 2026 | Conference hotel, no bike; Fri 25 travel home (no workout); Upper Tue/Thu only if energy |
+| Jan 26, 2027 → | NYC trip (schedule not yet planned past Jan 25) |
 
 ## Ride types
 
