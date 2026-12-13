@@ -13,7 +13,7 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 
 ## Scheduling algorithm (current phase)
 
-**Consistency plan, effective Mon Dec 14, 2026 (filled through Mon Jan 25, 2027; trip starts Tue Jan 26):**
+**Consistency plan, effective Mon Dec 14, 2026 (filled through Sun Feb 28, 2027):**
 
 - **Mon / Fri — Trainer session, ~3pm.** Strenuous (~90 min). Non-negotiable anchors.
 - **Wed — Solo lift, ~9:30am.** Moderate, 40–45 min — not trainer intensity.
@@ -51,7 +51,8 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 | Aug 20–24, 2026 | Travel + festival (~22) |
 | Sep 17–21, 2026 | Travel + festival (18–20) |
 | Sep 21–25, 2026 | Conference hotel, no bike; Fri 25 travel home (no workout); Upper Tue/Thu only if energy |
-| Jan 26, 2027 → | NYC trip (schedule not yet planned past Jan 25) |
+| Jan 25, 2027 | No gym access — bike ride instead of trainer |
+| Jan 26–31, 2027 | NYC trip — no workouts except a Peloton studio class Thu Jan 28 (if booked); regular schedule resumes Mon Feb 1 |
 
 ## Ride types
 
