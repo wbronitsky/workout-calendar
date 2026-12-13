@@ -52,7 +52,7 @@ Local preview: serve `workout-calendar/` (e.g. `python3 -m http.server`) and sha
 | Sep 17–21, 2026 | Travel + festival (18–20) |
 | Sep 21–25, 2026 | Conference hotel, no bike; Fri 25 travel home (no workout); Upper Tue/Thu only if energy |
 | Jan 25, 2027 | No gym access — bike ride instead of trainer |
-| Jan 26–31, 2027 | NYC trip — no workouts except a Peloton studio class Thu Jan 28 (if booked); regular schedule resumes Mon Feb 1 |
+| Jan 26 – Feb 1, 2027 | NYC trip — no workouts except a Peloton studio class Thu Jan 28 (if booked); fly home night of Mon Feb 1 (no workout); regular schedule resumes Tue Feb 2 |
 
 ## Ride types
 
