@@ -400,13 +400,37 @@
       filter: brightness(0.92);
     }
   }
+
+  .item { -webkit-touch-callout: none; touch-action: manipulation; }
+  .item.dragging { opacity: 0.35; }
+  .drag-ghost {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    margin: 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    transform: scale(1.04) rotate(-1deg);
+    opacity: 0.95;
+  }
+  .day.drop-target {
+    outline: 2px dashed var(--strength);
+    outline-offset: -3px;
+    background: #eef5f1 !important;
+  }
+  body.is-dragging { -webkit-user-select: none; user-select: none; }
+  .moved-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+  .moved-note button {
+    font: inherit; color: var(--strength); background: none; border: none;
+    padding: 0; text-decoration: underline; cursor: pointer;
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Workout Calendar</h1>
   <p>Dec 14 – Feb 28 · NYC trip Jan 26 – Feb 1 · Trainer Mon/Fri 3pm · Solo lift Wed · Bike Tue/Thu/Sat (Sun backup) · Cut / tone / strength / aerobic</p>
-  <p style="margin-top:0.4rem;font-size:0.85rem;color:var(--muted)">Tap any workout to mark it done · saved in this browser</p>
+  <p style="margin-top:0.4rem;font-size:0.85rem;color:var(--muted)">Tap a workout to mark it done · press and hold to drag it to another day · saved in this browser</p>
+  <p class="moved-note" id="moved-note" hidden><span id="moved-count"></span> · <button type="button" id="reset-moves">Undo all moves</button></p>
   <div class="legend">
     <span><i class="swatch" style="background:var(--strength-bg);border:1px solid var(--strength)"></i> Strength</span>
     <span><i class="swatch" style="background:var(--ride-bg);border:1px solid var(--ride)"></i> Ride</span>
@@ -433,24 +457,24 @@
     </div>
     <div class="day">
       <div class="date">16</div>
-      <div class="item strength">💪 Solo lift · 9:30 (moderate, 40–45 min)</div>
+      <div class="item rest">🤒 Sick — rest</div>
     </div>
     <div class="day">
       <div class="date">17</div>
-      <div class="item ride">🚴 Easy ride · 9:30 (~30 min)</div>
+      <div class="item rest">🤒 Sick — rest</div>
     </div>
     <div class="day">
       <div class="date">18</div>
-      <div class="item strength">💪 Trainer session · 3pm</div>
+      <div class="item rest">🤒 Sick — rest</div>
     </div>
     <div class="day">
       <div class="date">19</div>
-      <div class="item ride">🚴 Ride · 9:30 (Sun = backup)</div>
+      <div class="item rest">🤒 Sick — rest</div>
     </div>
 
     <div class="day">
       <div class="date">20</div>
-      <div class="item rest">Rest · backup ride if Sat missed</div>
+      <div class="item rest">🤒 Sick — rest</div>
     </div>
     <div class="day">
       <div class="date">21</div>
@@ -804,7 +828,7 @@
   }
 
   function saveDone(map) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
   }
 
   function pad(n) {
@@ -816,7 +840,16 @@
     return now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
   }
 
+  var MOVES_KEY = "workout-calendar-moves";
+  function loadMoves() {
+    try { return JSON.parse(localStorage.getItem(MOVES_KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function saveMoves(map) {
+    try { localStorage.setItem(MOVES_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
   var done = loadDone();
+  var moves = loadMoves();
   var today = todayKey();
 
   document.querySelectorAll(".month").forEach(function (monthEl) {
@@ -841,33 +874,170 @@
       }
 
       dayEl.querySelectorAll(".item").forEach(function (item, i) {
-        var id = dateStr + "-" + i;
-        item.dataset.id = id;
-        item.setAttribute("role", "button");
-        item.setAttribute("tabindex", "0");
-        item.setAttribute("aria-pressed", done[id] ? "true" : "false");
-        item.title = "Tap to mark done / not done";
-
-        if (done[id]) item.classList.add("checked");
-
-        function toggle() {
-          item.classList.toggle("checked");
-          var isDone = item.classList.contains("checked");
-          done[id] = isDone;
-          item.setAttribute("aria-pressed", isDone ? "true" : "false");
-          saveDone(done);
-        }
-
-        item.addEventListener("click", toggle);
-        item.addEventListener("keydown", function (e) {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            toggle();
-          }
-        });
+        // Stable id from the item's planned position, so done-state follows it when moved
+        item.dataset.id = dateStr + "-" + i;
+        item.dataset.orig = dateStr;
       });
     });
   });
+
+  var dayByDate = {};
+  document.querySelectorAll(".day[data-date]").forEach(function (d) { dayByDate[d.dataset.date] = d; });
+
+  // Apply saved moves
+  Object.keys(moves).forEach(function (id) {
+    var item = document.querySelector('.item[data-id="' + id + '"]');
+    var dest = dayByDate[moves[id]];
+    if (item && dest) dest.appendChild(item); else delete moves[id];
+  });
+  updateMovedNote();
+
+  document.querySelectorAll(".item").forEach(function (item) {
+    var id = item.dataset.id;
+    item.setAttribute("role", "button");
+    item.setAttribute("tabindex", "0");
+    item.setAttribute("aria-pressed", done[id] ? "true" : "false");
+    item.title = "Tap to mark done · press and hold to move";
+    if (done[id]) item.classList.add("checked");
+
+    function toggle() {
+      item.classList.toggle("checked");
+      var isDone = item.classList.contains("checked");
+      done[id] = isDone;
+      item.setAttribute("aria-pressed", isDone ? "true" : "false");
+      saveDone(done);
+    }
+
+    item.addEventListener("click", function (e) {
+      if (suppressClick) { suppressClick = false; e.preventDefault(); return; }
+      toggle();
+    });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    item.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    item.addEventListener("touchstart", onTouchStart, { passive: true });
+    item.addEventListener("mousedown", onMouseDown);
+  });
+
+  // ---- Long-press drag to move workouts between days ----
+  function updateMovedNote() {
+    var n = Object.keys(moves).length;
+    var note = document.getElementById("moved-note");
+    if (!note) return;
+    note.hidden = n === 0;
+    document.getElementById("moved-count").textContent = n + (n === 1 ? " workout moved" : " workouts moved");
+  }
+
+  var resetBtn = document.getElementById("reset-moves");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    moves = {};
+    saveMoves(moves);
+    location.reload();
+  });
+
+  var HOLD_MS = 400, SLOP = 10;
+  var holdTimer = null, pending = null, drag = null, suppressClick = false, scrollRAF = null, lastY = 0;
+
+  function startPending(item, x, y) {
+    cancelPending();
+    pending = { item: item, x: x, y: y };
+    holdTimer = setTimeout(function () { beginDrag(pending.item, pending.x, pending.y); pending = null; }, HOLD_MS);
+  }
+  function cancelPending() {
+    if (holdTimer) clearTimeout(holdTimer);
+    holdTimer = null; pending = null;
+  }
+
+  function beginDrag(item, x, y) {
+    var r = item.getBoundingClientRect();
+    var ghost = item.cloneNode(true);
+    ghost.classList.add("drag-ghost");
+    ghost.style.width = r.width + "px";
+    ghost.style.left = r.left + "px";
+    ghost.style.top = r.top + "px";
+    document.body.appendChild(ghost);
+    item.classList.add("dragging");
+    document.body.classList.add("is-dragging");
+    drag = { item: item, ghost: ghost, dx: x - r.left, dy: y - r.top, over: null };
+    if (navigator.vibrate) navigator.vibrate(15);
+    moveDrag(x, y);
+    autoScroll();
+  }
+
+  function moveDrag(x, y) {
+    if (!drag) return;
+    lastY = y;
+    drag.ghost.style.left = (x - drag.dx) + "px";
+    drag.ghost.style.top = (y - drag.dy) + "px";
+    var el = document.elementFromPoint(x, y);
+    var day = el && el.closest ? el.closest(".day[data-date]") : null;
+    if (day !== drag.over) {
+      if (drag.over) drag.over.classList.remove("drop-target");
+      if (day) day.classList.add("drop-target");
+      drag.over = day;
+    }
+  }
+
+  function autoScroll() {
+    if (!drag) return;
+    var edge = 70, speed = 0;
+    if (lastY < edge) speed = -Math.ceil((edge - lastY) / 6);
+    else if (lastY > window.innerHeight - edge) speed = Math.ceil((lastY - (window.innerHeight - edge)) / 6);
+    if (speed) window.scrollBy(0, speed);
+    scrollRAF = requestAnimationFrame(autoScroll);
+  }
+
+  function endDrag(commit) {
+    if (!drag) return;
+    cancelAnimationFrame(scrollRAF);
+    var item = drag.item, dest = drag.over;
+    if (dest) dest.classList.remove("drop-target");
+    drag.ghost.remove();
+    item.classList.remove("dragging");
+    document.body.classList.remove("is-dragging");
+    if (commit && dest && dest !== item.closest(".day")) {
+      dest.appendChild(item);
+      if (dest.dataset.date === item.dataset.orig) delete moves[item.dataset.id];
+      else moves[item.dataset.id] = dest.dataset.date;
+      saveMoves(moves);
+      updateMovedNote();
+    }
+    drag = null;
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 60);
+  }
+
+  function onTouchStart(e) {
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0];
+    startPending(this, t.clientX, t.clientY);
+  }
+  document.addEventListener("touchmove", function (e) {
+    var t = e.touches[0];
+    if (drag) { e.preventDefault(); moveDrag(t.clientX, t.clientY); return; }
+    if (pending && (Math.abs(t.clientX - pending.x) > SLOP || Math.abs(t.clientY - pending.y) > SLOP)) cancelPending();
+  }, { passive: false });
+  document.addEventListener("touchend", function (e) {
+    if (drag) { e.preventDefault(); endDrag(true); } else cancelPending();
+  }, { passive: false });
+  document.addEventListener("touchcancel", function () { cancelPending(); endDrag(false); });
+
+  function onMouseDown(e) {
+    if (e.button !== 0) return;
+    startPending(this, e.clientX, e.clientY);
+  }
+  document.addEventListener("mousemove", function (e) {
+    if (drag) { e.preventDefault(); moveDrag(e.clientX, e.clientY); return; }
+    if (pending && (Math.abs(e.clientX - pending.x) > SLOP || Math.abs(e.clientY - pending.y) > SLOP)) cancelPending();
+  });
+  document.addEventListener("mouseup", function () {
+    if (drag) endDrag(true); else cancelPending();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") endDrag(false); });
 
   // Open on today's entry (or the next upcoming one if today has none)
   var target = document.querySelector(".day.today");
